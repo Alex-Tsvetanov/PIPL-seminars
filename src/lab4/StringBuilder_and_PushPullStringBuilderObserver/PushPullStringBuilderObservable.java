@@ -1,5 +1,7 @@
 package lab4.StringBuilder_and_PushPullStringBuilderObserver;
 
+import lab4.ConditionalStringBuilderObserver.WrongMethodException;
+
 public class PushPullStringBuilderObservable extends StringBuilder implements Observable {
 
     public PushPullStringBuilderObservable(ObserverMode mode) {
@@ -21,16 +23,20 @@ public class PushPullStringBuilderObservable extends StringBuilder implements Ob
 
     private ObserverMode mode;
 
-    void push(char symbol) {
+    void push(char symbol) throws WrongMethodException {
         if (mode == ObserverMode.PUSH) {
             this.setStr(symbol + getStr());
-        } else throw new RuntimeException();
+        }
+        else
+            throw new WrongMethodException();
     }
-    void pull() {
+    void pull() throws WrongMethodException {
         if (mode == ObserverMode.PULL) {
             String newStr = getStr().substring(0, getStr().length() - 1);
             this.setStr(newStr);
-        } else throw new RuntimeException();
+        }
+        else
+            throw new WrongMethodException();
     }
 }
 
